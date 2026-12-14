@@ -15,6 +15,8 @@ import { getCurrentProfile } from "@/lib/auth";
 import { CategoryIcon } from "@/components/category-icon";
 import { formatINR } from "@/lib/constants";
 
+export const instant = false;
+
 export default async function HomePage() {
   const supabase = await createClient();
   const { profile } = await getCurrentProfile();

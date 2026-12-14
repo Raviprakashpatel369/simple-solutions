@@ -7,6 +7,8 @@ import {
   type EnrichedWorkerBooking,
 } from "./handyman-portal";
 
+export const instant = false;
+
 export default async function HandymanPage({
   searchParams,
 }: {

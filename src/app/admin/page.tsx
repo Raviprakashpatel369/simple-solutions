@@ -7,6 +7,8 @@ import {
   type AdminHandymanItem,
 } from "./admin-portal";
 
+export const instant = false;
+
 export default async function AdminPage({
   searchParams,
 }: {

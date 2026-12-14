@@ -6,6 +6,8 @@ import {
   type EnrichedCustomerBooking,
 } from "./customer-portal";
 
+export const instant = false;
+
 export default async function CustomerPage({
   searchParams,
 }: {
