@@ -123,8 +123,17 @@ export default async function HandymanPage({
       customer_name: custNameMap.get(b.customer_id) ?? "Warangal Customer",
     }));
 
+  const tabParam = params.tab;
+  const resolvedTab: "jobs" | "open" | "profile" =
+    tabParam === "profile"
+      ? "profile"
+      : tabParam === "open"
+        ? "open"
+        : "jobs";
+
   return (
     <HandymanPortal
+      key={resolvedTab}
       profile={profile}
       handyman={handyman}
       categories={categories ?? []}
@@ -132,7 +141,7 @@ export default async function HandymanPage({
       myJobs={enrich(assignedBookings ?? [])}
       openJobs={enrich(pendingOpenBookings ?? [])}
       signedDocUrl={signedDocUrl}
-      initialTab={params.tab === "profile" ? "profile" : "jobs"}
+      initialTab={resolvedTab}
       errorMsg={typeof params.error === "string" ? params.error : undefined}
       noticeMsg={typeof params.notice === "string" ? params.notice : undefined}
     />

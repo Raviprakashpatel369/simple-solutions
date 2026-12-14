@@ -99,13 +99,23 @@ export default async function CustomerPage({
   }));
 
   const todayIso = new Date().toISOString().split("T")[0];
+  const hasBookingPrefill =
+    typeof params.category === "string" || typeof params.zone === "string";
+  const initialTab =
+    params.tab === "bookings"
+      ? "bookings"
+      : params.tab === "book" || hasBookingPrefill || enrichedBookings.length === 0
+        ? "book"
+        : "bookings";
 
   return (
     <CustomerPortal
+      key={`${initialTab}-${typeof params.category === "string" ? params.category : ""}-${typeof params.zone === "string" ? params.zone : ""}`}
       profile={profile}
       categories={categories ?? []}
       zones={zones ?? []}
       bookings={enrichedBookings}
+      initialTab={initialTab}
       initialCategorySlug={
         typeof params.category === "string" ? params.category : undefined
       }

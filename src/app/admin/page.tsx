@@ -89,11 +89,14 @@ export default async function AdminPage({
   ).length;
 
   const tabParam = params.tab;
-  const initialTab =
-    tabParam === "handymen" || tabParam === "catalog" ? tabParam : "bookings";
+  const initialTab: "bookings" | "handymen" | "onboard" | "catalog" =
+    tabParam === "handymen" || tabParam === "onboard" || tabParam === "catalog"
+      ? tabParam
+      : "bookings";
 
   return (
     <AdminPortal
+      key={initialTab}
       adminProfile={profile}
       handymen={handymen}
       bookings={bookings}

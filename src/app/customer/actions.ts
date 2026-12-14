@@ -76,7 +76,7 @@ export async function createBookingAction(formData: FormData) {
   revalidatePath("/customer");
   revalidatePath("/handyman");
   revalidatePath("/admin");
-  redirect("/customer?notice=Booking+placed!+Our+Warangal+team+or+a+verified+pro+will+confirm+shortly.");
+  redirect("/customer?tab=bookings&notice=Booking+placed!+Our+Warangal+team+or+a+verified+pro+will+confirm+shortly.");
 }
 
 export async function cancelBookingAction(formData: FormData) {

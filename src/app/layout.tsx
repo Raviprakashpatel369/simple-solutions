@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
 import { Navbar } from "@/components/navbar";
+import { BottomNav } from "@/components/bottom-nav";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -23,6 +24,7 @@ export const viewport: Viewport = {
   themeColor: "#ea580c",
   width: "device-width",
   initialScale: 1,
+  maximumScale: 1,
 };
 
 export default function RootLayout({
@@ -35,19 +37,13 @@ export default function RootLayout({
       lang="en"
       className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
     >
-      <body className="min-h-full flex flex-col bg-slate-50 text-slate-900">
-        <Navbar />
-        <main className="flex-1">{children}</main>
-        <footer className="border-t border-slate-200 bg-white py-6 text-center text-xs text-slate-500">
-          <div className="mx-auto max-w-6xl px-4 flex flex-col sm:flex-row items-center justify-between gap-2">
-            <p className="font-medium text-slate-700">
-              Simple Solutions Warangal • మన వరంగల్ ఇంటి సేవలు
-            </p>
-            <p>
-              Serving Hanamkonda, Kazipet & Warangal Tricity • Cash / UPI after service
-            </p>
-          </div>
-        </footer>
+      <body className="min-h-dvh bg-slate-200/80 text-slate-900 flex justify-center">
+        {/* Centered Mobile-First App Shell (edge-to-edge on phones, crisp 480px app frame on tablet/desktop) */}
+        <div className="relative flex min-h-dvh w-full max-w-[480px] flex-col overflow-x-hidden bg-slate-50 shadow-2xl shadow-slate-900/15 sm:border-x sm:border-slate-300/80">
+          <Navbar />
+          <main className="flex-1 pb-4">{children}</main>
+          <BottomNav />
+        </div>
       </body>
     </html>
   );

@@ -35,6 +35,7 @@ export default async function LoginPage({
 
   return (
     <LoginForm
+      key={`${initialTab}-${initialRole}`}
       zones={zones ?? []}
       initialTab={initialTab}
       initialRole={initialRole}

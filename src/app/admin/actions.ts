@@ -82,13 +82,13 @@ export async function manualRegisterHandymanAction(formData: FormData) {
 
   if (!fullName || !isTenDigitPhone(phone) || !primarySkill || !primaryZone) {
     redirect(
-      "/admin?tab=handymen&error=Please+provide+valid+worker+name,+10-digit+phone,+skill,+and+zone."
+      "/admin?tab=onboard&error=Please+provide+valid+worker+name,+10-digit+phone,+skill,+and+zone."
     );
   }
 
   if (tempPassword.length < 6) {
     redirect(
-      "/admin?tab=handymen&error=Temporary+password+must+be+at+least+6+characters."
+      "/admin?tab=onboard&error=Temporary+password+must+be+at+least+6+characters."
     );
   }
 
