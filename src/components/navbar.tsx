@@ -1,6 +1,7 @@
 import { Suspense } from "react";
+import Image from "next/image";
 import Link from "next/link";
-import { Wrench, MapPin, LogOut } from "lucide-react";
+import { MapPin, LogOut } from "lucide-react";
 import { getCurrentProfile, getRoleHomePath } from "@/lib/auth";
 
 async function TopBarRight() {
@@ -51,9 +52,14 @@ export function Navbar() {
     <header className="sticky top-0 z-40 border-b border-slate-200/80 bg-white/95 backdrop-blur-md">
       <div className="flex items-center justify-between px-4 py-2.5">
         <Link href="/" className="flex min-w-0 items-center gap-2.5">
-          <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-orange-600 to-amber-500 text-white shadow-xs">
-            <Wrench className="h-4 w-4" />
-          </div>
+          <Image
+            src="/logo.svg"
+            alt="Simple Solutions Logo"
+            width={36}
+            height={36}
+            priority
+            className="h-9 w-9 shrink-0"
+          />
           <div className="min-w-0">
             <div className="truncate text-sm font-extrabold tracking-tight text-slate-900">
               Simple Solutions
